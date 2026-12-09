@@ -1458,12 +1458,9 @@
       </label>
     </div>
     <p style="font-size:11px;color:#94a3b8;">Choose your canvas background theme. Preference is saved locally.</p>
-    <div style="margin-bottom:12px;"><strong>Phone Mode</strong></div>
-    <label style="font-size:13px; cursor:pointer; display:flex; align-items:center; gap:8px;">
-      <input type="checkbox" id="phone-mode-toggle" />
-      Use phone layout (left vertical color columns, compact controls)
-    </label>
-    <p style="font-size:11px;color:#94a3b8;">When on, palette shows 5 colors per row instead of 16. Preference is saved locally.</p>
+    <div style="margin-bottom:12px;"><strong>Switch to PC Desktop</strong></div>
+    <button class="secondary" style="width:100%; background:#2563eb;" onclick="location.href='https://amangasas.github.io/class-place/'">Open PC Desktop Version</button>
+    <p style="font-size:11px;color:#94a3b8;">Switch to the desktop version of Class Place.</p>
     <div style="margin-bottom:12px;"><strong>Show Other Users' Cursors</strong></div>
     <label style="font-size:13px; cursor:pointer; display:flex; align-items:center; gap:8px;">
       <input type="checkbox" id="cursor-toggle" />
@@ -6550,18 +6547,7 @@ function initTheme() {
     darkRadio.onchange = () => { canvasTheme = 'dark'; localStorage.setItem('canvasTheme', 'dark'); };
     lightRadio.onchange = () => { canvasTheme = 'light'; localStorage.setItem('canvasTheme', 'light'); };
   }
-  const phoneToggle = document.getElementById('phone-mode-toggle');
-  if (phoneToggle) {
-    phoneToggle.checked = isMobile;
-    if (isMobile) document.body.classList.add('phone-mode');
-    phoneToggle.onchange = () => {
-      isMobile = phoneToggle.checked;
-      localStorage.setItem('phoneMode', isMobile);
-      if (isMobile) document.body.classList.add('phone-mode');
-      else document.body.classList.remove('phone-mode');
-      detectMobile();
-    };
-  }
+  const phoneToggle = null;
   try { initCursorSettings(); } catch (e) { console.error('initCursorSettings error:', e); }
   // Stencil ghost settings wiring
   const sOp = document.getElementById('stencil-opacity');
