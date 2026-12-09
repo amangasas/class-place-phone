@@ -1762,7 +1762,7 @@ let equippedBadge = null; // currently equipped badge id
 let viewingOwnProfile = false; // whether current modal shows own profile
 
 // Mobile detection
-let isMobile = localStorage.getItem('phoneMode') === 'true';
+let isMobile = true;
 // Auto-detect mobile on first visit
 if (!localStorage.getItem('phoneMode') && /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
   isMobile = true;
@@ -1993,16 +1993,7 @@ function setElStyle(id, style) {
   if (e2) e2.style.display = style;
 }
 
-function detectMobile() {
-  const dpad = document.getElementById('mobile-dpad');
-  if (isMobile) {
-    document.body.classList.add('phone-mode');
-    if (dpad) dpad.style.display = 'flex';
-  } else {
-    document.body.classList.remove('phone-mode');
-    if (dpad) dpad.style.display = 'none';
-  }
-}
+function detectMobile() {}
 
 function setTool(tool) {
   activeTool = tool;
@@ -6774,7 +6765,7 @@ function initStampTool() {
 }
 
 function initApp() {
-  try { detectMobile(); } catch (e) { console.error('detectMobile error:', e); }
+  try { document.body.classList.add('phone-mode'); } catch (e) { console.error('phone-mode error:', e); }
   try { initOfflineDb(); } catch (e) { console.error('initOfflineDb error:', e); }
   try { renderPalette(); } catch (e) { console.error('renderPalette error:', e); }
   try { resize(); } catch (e) { console.error('resize error:', e); }
