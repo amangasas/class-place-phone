@@ -173,10 +173,9 @@
     .chat-msg.global .who { color:#a78bfa; }
     .chat-msg.clan .who { color:#34d399; }
     #chat-input-row { display:flex; gap:8px; padding: 10px 14px; border-top: 1px solid #334155; }
-    #chat-input { flex:1; padding: 8px 10px; border-radius: 6px; border: 1px solid #475569; background:#020617; color:#fff; font-size:12px; }
-    #chat-toggle { position: fixed; bottom: 14px; right: 14px; z-index: 60; }
+    #chat-input { flex:1; padding: 8px 10px; border-radius: 6px; border: 1px solid #4b5569; background:#020617; color:#fff; font-size:12px; }
     #btn-chat-mobile { display: none !important; }
-    /* Hide BLIK button on phone (use phone-specific button instead) */
+    /* Hide BLIK button on phone */
     #btn-blik { display: none !important; }
 
     /* Inspect tooltip */
@@ -223,8 +222,7 @@
     .chat-msg.global .who { color:#a78bfa; }
     .chat-msg.clan .who { color:#34d399; }
     #chat-input-row { display:flex; gap:8px; padding: 10px 14px; border-top: 1px solid #334155; flex-shrink:0; }
-    #chat-input { flex:1; padding: 8px 10px; border-radius: 6px; border: 1px solid #475569; background:#020617; color:#fff; font-size:12px; }
-    #chat-toggle { position: fixed; bottom: 14px; right: 14px; z-index: 60; }
+    #chat-input { flex:1; padding: 8px 10px; border-radius: 6px; border: 1px solid #4b5569; background:#020617; color:#fff; font-size:12px; }
 
     /* Room create/join inline form */
     .room-create { padding: 8px 10px; border-top: 1px solid #334155; background: rgba(8,12,20,0.4); }
@@ -303,126 +301,6 @@
 
     #mobile-color-edit { display: none !important; }
     /* Desktop layout (min-width: 769px) */
-    @media (min-width: 769px) {
-      #mobile-dpad { display: none !important; }
-      #mobile-color-edit { display: none !important; }
-      #btn-chat-mobile { display: none !important; }
-      #palette-panel {
-        bottom: 14px !important; left: 50% !important; transform: translateX(-50%) !important;
-        width: auto !important; height: auto !important; padding: 6px !important; border-radius: 10px;
-        display: flex !important; flex-direction: column !important; gap: 6px !important;
-      }
-      #palette-panel .palette-header { display: flex !important; }
-      #palette-panel #palette-swatches-wrap {
-        display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 5px; overflow: visible !important;
-        width: max-content !important; height: auto !important; max-height: none !important;
-      }
-      #palette-panel .swatch { width: 28px !important; height: 28px !important; min-width: 28px !important; min-height: 28px !important; font-size: 10px !important; flex-shrink: 0; }
-      #row-builtin, #row-custom { display: flex !important; flex-direction: row !important; width: auto !important; height: auto !important; max-height: none !important; overflow: visible !important; gap: 5px; }
-      #row-builtin::-webkit-scrollbar, #row-custom::-webkit-scrollbar { display: none !important; }
-    }
-
-    @media (max-width: 768px) {
-      /* Top Area: compact header */
-      #top-left { top: 8px !important; left: 8px !important; padding: 6px 10px !important; font-size: 11px !important; border-radius: 8px; }
-      #top-left .hint { display: none !important; }
-      .coords-row { flex-direction: row; gap: 6px; align-items: center; }
-      #coords { font-size: 12px !important; }
-      #btn-share { font-size: 11px; padding: 3px 7px; }
-
-      #top-right { top: 48px !important; left: 8px !important; right: 8px !important; padding: 6px 8px !important; font-size: 11px !important; flex-direction: row; flex-wrap: wrap; gap: 5px; align-items: center; border-radius: 8px; }
-      #top-right .secondary { padding: 4px 7px !important; font-size: 11px !important; }
-      #tank-bar, #level-row, #regen-timer { font-size: 11px !important; margin: 3px 0; }
-      #user-info { font-size: 12px !important; font-weight: 700; margin-bottom: 4px; width: 100%; }
-
-      /* Left Side: Vertical Color Column */
-      /* Mobile palette positioning handled by combined @media/phone-mode block at bottom of <style> */
-
-      /* Right Side: Floating D-Pad */
-      #mobile-dpad {
-        right: 8px !important; top: 52% !important; transform: translateY(-50%) scale(0.85) !important; left: auto !important; bottom: auto !important;
-        display: flex !important;
-      }
-      .dpad-btn { width: 28px !important; height: 28px !important; font-size: 14px !important; }
-
-      /* Bottom Dock: Mode Switcher + Paint Tools + Draft Confirm Bar */
-      #tool-bar {
-        bottom: 8px !important; left: 8px !important; right: 8px !important; transform: none !important;
-        flex-wrap: wrap; gap: 4px; padding: 6px 8px; z-index: 45;
-      }
-      #tool-bar .tool-btn { flex: 1; min-width: 45px; padding: 6px 4px; font-size: 11px; text-align: center; }
-      #tool-bar label { font-size: 10px; margin-right: 4px; }
-      #tool-bar input { width: auto; margin: 0 4px; }
-
-      #mode-bar {
-        bottom: 72px !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important;
-        gap: 4px; padding: 5px 8px; z-index: 45;
-      }
-      #mode-bar .mode-btn { padding: 7px 10px; font-size: 11px; flex: 1; text-align: center; border: 2px solid #374151; }
-
-      #draft-controls {
-        bottom: 128px !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important;
-        flex-direction: row; gap: 6px; padding: 6px 12px; z-index: 45;
-      }
-      #draft-controls.active { display: flex !important; }
-      #draft-controls .secondary { padding: 5px 10px; font-size: 11px; }
-
-      /* Chat drawer: full width */
-      #chat-drawer {
-        bottom: 105px !important; left: 8px !important; right: 8px !important; width: auto !important;
-        height: 38vh !important; border-radius: 12px; background: rgba(15, 23, 24, 0.97) !important;
-        border: 1px solid #334155 !important; display: flex !important; flex-direction: column !important;
-        z-index: 60 !important; transform: none !important;
-      }
-      #chat-drawer.open { bottom: 105px !important; z-index: 60 !important; transform: none !important; }
-      #chat-sidebar { width: 110px !important; }
-      #chat-room-item { font-size: 11px; padding: 6px 8px; }
-
-      /* Hide bottom-right floating Chat button on mobile */
-      #chat-toggle { display: none !important; }
-      #btn-chat-mobile { display: none !important; }
-
-      /* Hide chat drawer entirely on mobile */
-      #chat-drawer { display: none !important; }
-
-      /* Modals: full width on mobile */
-      .modal-bg.open { align-items: flex-start; padding-top: 40px; padding-bottom: 40px; overflow-y: auto; }
-      .modal { width: 92vw !important; max-width: none !important; max-height: 78vh !important; overflow-y: auto; margin: 0 auto; }
-
-      /* Hide desktop-only elements on mobile */
-      #stencil-top-hud { display: none !important; }
-      #stencil-dim-label { display: none !important; }
-      #show-ui-btn { bottom: 12px !important; padding: 10px 18px; font-size: 13px; }
-
-      .dpad-btn { width: 26px !important; height: 26px !important; font-size: 12px !important; }
-      #mobile-color-edit { display: block !important; margin-top: 4px; }
-
-      /* Avatar Editor: fit inside 94vw on phones */
-      #avatar-editor-modal > div,
-      #avatar-editor-modal .modal {
-        width: 94vw !important;
-        max-width: 94vw !important;
-        max-height: 85vh !important;
-        overflow-y: auto !important;
-        overflow-x: hidden !important;
-        padding: 14px !important;
-        box-sizing: border-box !important;
-      }
-      #avatar-editor-modal canvas {
-        width: 100% !important;
-        max-width: 260px !important;
-        height: auto !important;
-        aspect-ratio: 1 / 1 !important;
-        display: block !important;
-        margin: 0 auto !important;
-      }
-      #avatar-editor-modal div {
-        max-width: 100% !important;
-        box-sizing: border-box !important;
-      }
-    }
-
-    .settings-radio-group { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
     .settings-radio-group input[type="radio"] { width: 0 !important; height: 0 !important; margin: 0 !important; cursor: pointer; position: absolute !important; opacity: 0 !important; }
     .settings-radio-group label { font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
     .settings-radio-group label span { width: 26px !important; height: 26px !important; background: #374151 !important; border: 2px solid #fff !important; border-radius: 8px !important; position: relative !important; cursor: pointer !important; }
@@ -727,7 +605,7 @@
       align-items: center !important; gap: 4px !important; z-index: 30 !important; background: rgba(15,23,42,0.85) !important; border-radius: 8px !important;
     }
     body.phone-mode #palette-panel-phone .palette-header { display: none !important; }
-    body.phone-mode #palette-swatches-wrap-phone { display: flex !important; flex-direction: column !important; gap: 4px !important; }
+    body.phone-mode #palette-swatches-wrap-phone { display: flex !important; flex-direction: column !important; gap: 8px !important; }
     body.phone-mode #row-builtin-phone, body.phone-mode #row-custom-phone {
       display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important;
       width: 30px !important; height: auto !important; overflow-y: auto !important; overflow-x: hidden !important; gap: 3px !important;
@@ -870,35 +748,36 @@
     body.phone-mode #top-right-phone #user-info-phone { font-size: 11px !important; font-weight: 700; width: 100%; margin-bottom: 4px; }
     body.phone-mode #top-right-phone #tank-bar-phone, body.phone-mode #top-right-phone #level-row-phone, body.phone-mode #top-right-phone #regen-timer-phone { font-size: 10px !important; margin: 1px 0; width: 100%; }
     body.phone-mode #top-right-phone #online-counter-phone { font-size: 9px !important; margin-left: 6px; display: inline; vertical-align: middle; }
-    body.phone-mode #top-right-phone .top-right-btns-phone { width: auto !important; max-width: none !important; flex-direction: column !important; gap: 3px !important; justify-content: flex-start !important; overflow-y: auto !important; max-height: 60px; }
-    body.phone-mode #top-right-phone .top-right-btns-phone .secondary { padding: 2px 5px !important; font-size: 9px !important; text-align: center; white-space: nowrap; width: 100%; }
+    body.phone-mode #top-right-phone .top-right-btns-phone { width: 100% !important; max-width: none !important; flex-direction: row !important; gap: 3px !important; justify-content: flex-start !important; overflow-x: auto !important; max-height: none !important; }
+    body.phone-mode #top-right-phone .top-right-btns-phone .secondary { padding: 2px 5px !important; font-size: 9px !important; text-align: center; white-space: nowrap; width: auto !important; flex-shrink: 0 !important; }
 
     /* Bottom dock */
     body.phone-mode #mode-bar-phone {
-      bottom: 8px !important; left: 6px !important; right: 6px !important;
+      bottom: 72px !important; left: 6px !important; right: 6px !important;
       transform: none !important; gap: 4px !important; padding: 6px 8px !important; z-index: 45 !important;
       display: flex !important; justify-content: center !important; background: rgba(15,23,42,0.8) !important; border-radius: 8px !important;
     }
     body.phone-mode #mode-bar-phone .mode-btn { padding: 8px 12px !important; font-size: 11px !important; flex: 1; text-align: center; border: 2px solid #374151; }
 
     body.phone-mode #tool-bar-phone {
-      bottom: 54px !important; left: 6px !important; right: 6px !important;
+      bottom: 8px !important; left: 6px !important; right: 6px !important;
       transform: none !important; gap: 4px !important; padding: 5px 8px !important; z-index: 45 !important;
       flex-wrap: wrap !important; justify-content: center !important; background: rgba(15,23,42,0.8) !important; border-radius: 8px !important;
     }
     body.phone-mode #tool-bar-phone .tool-btn { min-width: 55px; padding: 5px 2px !important; font-size: 10px !important; text-align: center; }
 
     body.phone-mode #draft-controls-phone {
-      bottom: 102px !important; left: 6px !important; right: 6px !important;
+      bottom: 126px !important; left: 6px !important; right: 6px !important;
       transform: none !important; gap: 4px !important; padding: 5px 8px !important; z-index: 45 !important;
       flex-wrap: wrap !important; justify-content: center !important; background: rgba(15,23,42,0.8) !important; border-radius: 8px !important;
+      display: none !important;
     }
     body.phone-mode #draft-controls-phone.active { display: flex !important; }
     body.phone-mode #draft-controls-phone .secondary { padding: 5px 10px !important; font-size: 10px !important; min-width: 80px; text-align: center; }
 
     /* D-pad */
     body.phone-mode #mobile-dpad {
-      right: 6px !important; bottom: 140px !important; transform: none !important;
+      right: 6px !important; bottom: 220px !important; transform: none !important;
       left: auto !important; top: auto !important; display: flex !important; z-index: 35 !important;
       flex-direction: column !important; align-items: center !important; gap: 3px !important;
       background: rgba(15,23,42,0.8) !important; padding: 5px !important; border-radius: 8px !important;
@@ -908,7 +787,7 @@
 
     /* Palette */
     body.phone-mode #palette-panel-phone {
-      left: 6px !important; top: 130px !important; transform: none !important;
+      left: 6px !important; top: 240px !important; transform: none !important;
       right: auto !important; bottom: auto !important; width: auto !important; max-width: none !important;
       height: auto !important; padding: 6px !important; display: flex !important; flex-direction: column !important;
       align-items: center !important; gap: 4px !important; z-index: 30 !important; background: rgba(15,23,42,0.8) !important; border-radius: 8px !important;
@@ -1007,7 +886,6 @@
     <div id="online-counter" style="font-size:12px;color:#22c556;cursor:pointer;margin-top:2px;" onclick="showOnlineUsers()">🟢 Online: 0</div>
     <div class="top-right-btns" style="display:flex; gap:4px; overflow-x:auto; flex-wrap:nowrap;">
       <button id="btn-auth" onclick="openModal('auth-modal')" style="display: none;">Login / Register</button>
-      <button id="btn-blik" class="success" style="display: inline-block;" onclick="openModal('blik-modal')">+ Buy Pixels (BLIK)</button>
       <button id="btn-shop" class="secondary" style="display: inline-block;" onclick="loadShop(); openModal('shop-modal')">Shop</button>
       <button id="btn-clans" class="secondary" style="display: inline-block;" onclick="renderClansModal()">Clans</button>
       <button id="btn-stencil" class="secondary" style="display: inline-block;" onclick="openModal('stencil-modal')">Stencils</button>
@@ -1025,7 +903,10 @@
   <div id="top-left-phone" class="panel phone-only">
     <div class="coords-row">
       <div id="coords-phone" title="Click to jump to coordinates" onclick="promptJump()">X: 5000, Y: 5000 (12.0x)</div>
+      <div id="server-status-hint-phone" class="hint" style="color:#22c556;margin-left:10px;">🟢 Server: Online</div>
+      <button class="secondary small" id="btn-share-phone" onclick="copyShareLink()">Copy Link</button>
     </div>
+    <div id="inspect-line-phone" class="hint" style="display:none;"></div>
   </div>
 
   <!-- Phone-only top-right -->
@@ -1037,7 +918,6 @@
     <div id="online-counter-phone" style="font-size:10px;color:#22c556;cursor:pointer;margin-top:2px;" onclick="showOnlineUsers()">🟢 Online: 0</div>
     <div class="top-right-btns-phone" style="display:flex; flex-direction:column; gap:3px; overflow-y:auto; max-height:70px;">
       <button id="btn-auth-phone" onclick="openModal('auth-modal')" style="display: none;">Login / Register</button>
-      <button id="btn-blik-phone" class="success" style="display: inline-block;" onclick="openModal('blik-modal')">+ Buy Pixels (BLIK)</button>
       <button id="btn-shop-phone" class="secondary" style="display: inline-block;" onclick="loadShop(); openModal('shop-modal')">Shop</button>
       <button id="btn-clans-phone" class="secondary" style="display: inline-block;" onclick="renderClansModal()">Clans</button>
       <button id="btn-stencil-phone" class="secondary" style="display: inline-block;" onclick="openModal('stencil-modal')">Stencils</button>
@@ -1049,13 +929,6 @@
       <button id="btn-contests-phone" class="secondary" style="display: inline-block;" onclick="openContestsModal()">Contests</button>
       <button class="secondary" onclick="toggleHud()">Hide UI (Tab)</button>
     </div>
-  </div>
-
-  <!-- PC mode-bar -->
-  <div id="mode-bar" class="panel pc-only">
-    <button class="mode-btn" id="mode-move" onclick="setMode('MOVE')">MOVE</button>
-    <button class="mode-btn" id="mode-draw" class="active" onclick="setMode('DRAW')">DRAW</button>
-    <button class="mode-btn" id="mode-erase" onclick="setMode('ERASE')">ERASE</button>
   </div>
 
   <!-- Phone mode-bar -->
@@ -1072,20 +945,6 @@
     <button id="stencil-text-btn-delete" class="danger small" style="margin-left:6px; pointer-events:auto;">Delete</button>
   </div>
 
-  <!-- PC tool-bar -->
-  <div id="tool-bar" class="panel pc-only">
-    <span style="font-size:11px;color:#94a3b8;margin-right:6px;">Tool:</span>
-    <button class="tool-btn active" id="tool-brush" onclick="setTool('brush')" title="Brush (B)">Brush</button>
-    <button class="tool-btn" id="tool-line" onclick="setTool('line')" title="Line (L)">Line</button>
-    <button class="tool-btn" id="tool-box" onclick="setTool('box')" title="Box (R)">Box</button>
-    <button class="tool-btn" id="tool-circle" onclick="setTool('circle')" title="Circle (C)">Circle</button>
-    <button class="tool-btn" id="tool-eyedropper" onclick="setTool('eyedropper')" title="Eyedropper (I)">Pick</button>
-    <button class="tool-btn" id="tool-fill" onclick="setTool('fill')" title="Fill (G)">Fill</button>
-    <button class="tool-btn" id="tool-text" onclick="openTextTool()" title="Text Tool">📝 Text</button>
-    <label style="font-size:11px;color:#94a3b8;margin-left:8px;">Filled:</label>
-    <input type="checkbox" id="box-filled-cb" onclick="boxFilled=this.checked" style="margin-left:4px;"/>
-  </div>
-
   <!-- Phone tool-bar -->
   <div id="tool-bar-phone" class="panel phone-only">
     <span style="font-size:10px;color:#94a3b8;margin-right:4px;">Tool:</span>
@@ -1098,16 +957,6 @@
     <button class="tool-btn" id="tool-text-phone" onclick="openTextTool()" title="Text Tool">📝 Text</button>
     <label style="font-size:9px;color:#94a3b8;margin-left:4px;">Filled:</label>
     <input type="checkbox" id="box-filled-cb-phone" onclick="boxFilled=this.checked" style="margin-left:4px;"/>
-  </div>
-
-  <!-- PC draft-controls -->
-  <div id="draft-controls" class="panel pc-only">
-    <span id="draft-label">Draft: 0 pixels</span>
-    <button id="btn-undo" class="secondary" onclick="doUndo()" title="Undo (Ctrl+Z)">↩ Undo</button>
-    <button id="btn-redo" class="secondary" onclick="doRedo()" title="Redo (Ctrl+Y)">↪ Redo</button>
-    <button id="btn-eraser" class="secondary" onclick="toggleEraser()">Eraser (E): OFF</button>
-    <button class="success" onclick="confirmDraft()">Place Pixels (Enter)</button>
-    <button class="danger" onclick="clearDraft()">Clear All (Esc)</button>
   </div>
 
   <!-- Phone draft-controls -->
@@ -1134,19 +983,6 @@
     </div>
   </div>
 
-  <!-- PC palette-panel -->
-  <div id="palette-panel" class="panel pc-only">
-    <div class="palette-header">
-      <span>Row: <strong id="active-row-label">Built-in</strong> (Q to switch)</span>
-      <span>Right-click custom color to edit</span>
-    </div>
-    <div id="palette-swatches-wrap">
-      <div id="row-builtin" class="swatch-row row-active"></div>
-      <div id="row-custom" class="swatch-row"></div>
-    </div>
-    <button id="mobile-color-edit" class="secondary small" style="display:none;" onclick="openMobileColorPicker()">🎨 Edit</button>
-  </div>
-
   <!-- Phone palette-panel -->
   <div id="palette-panel-phone" class="panel phone-only">
     <div id="palette-swatches-wrap-phone">
@@ -1157,7 +993,6 @@
   </div>
 </div>
 
-<button id="chat-toggle" class="phone-only" onclick="toggleChat()">Chat</button>
 <div id="chat-drawer">
   <div id="chat-header">
     <div><strong id="chat-room-name">Global</strong> <span id="chat-room-badge" class="badge" style="margin-left:6px;"></span></div>
@@ -1197,23 +1032,7 @@
   </div>
 </div>
 
-<!-- BLIK Modal -->
-<div id="blik-modal" class="modal-bg">
-  <div class="modal">
-    <h2>Top Up Pixels via BLIK</h2>
-    <p style="font-size:13px; color:#d1d5db;">Rate: <strong>1.00 PLN = 10 Pixels</strong> (stacks above cap!)</p>
-    <div class="blik-box">
-      1. Send <strong>BLIK na telefon</strong> to: <br><span class="code-highlight">578 554 897</span><br>
-      2. Set transfer title (Tytu\u0142) to: <br><span class="code-highlight" id="blik-code">USER0</span><br>
-      3. Amount: e.g. <strong>1.50 PLN = 15 pixels</strong>
-    </div>
-    <p style="font-size:11px; color:#9ca3af; margin-bottom:12px;">Pixels are credited automatically within seconds of payment.</p>
-    <div style="margin-bottom:12px; padding:10px; background:rgba(251,191,36,0.1); border:1px solid #fbbf24; border-radius:6px; font-size:12px; color:#fbbf24;">
-      <strong>Warning:</strong> Pixels are added manually and not all the time. I have a way to give them right away — please be patient, I will give pixels as fast as possible. It will remain this way until I can get a proper system.
-    </div>
-    <button class="secondary" style="width:100%;" onclick="closeModals()">Close</button>
-  </div>
-</div>
+<!-- Phone settings modal -->
 
 <!-- Shop Modal -->
 <div id="shop-modal" class="modal-bg">
@@ -3444,13 +3263,11 @@ function updateHUD() {
     document.getElementById('level-row').style.display = 'none';
     document.getElementById('regen-timer').textContent = '';
     document.getElementById('btn-auth').style.display = 'inline-block';
-    document.getElementById('btn-blik').style.display = 'none';
     document.getElementById('btn-shop').style.display = 'none';
     document.getElementById('btn-clans').style.display = 'none';
     document.getElementById('btn-stencil').style.display = 'none';
     document.getElementById('btn-leaderboard').style.display = 'none';
     document.getElementById('btn-contests').style.display = 'none';
-    const ct = document.getElementById('chat-toggle'); if (ct) ct.style.display = 'none';
     setElStyle('online-counter', 'none');
     return;
   }
@@ -3464,17 +3281,14 @@ function updateHUD() {
   setElText('xp-next', currentUser.level * CFG.XP_PER_LEVEL);
   setElText('coins-disp', currentUser.coins);
   document.getElementById('btn-auth').style.display = 'none';
-  document.getElementById('btn-blik').style.display = 'inline-block';
   document.getElementById('btn-shop').style.display = 'inline-block';
-  document.getElementById('btn-clans').style.display = 'inline-block';
-  document.getElementById('btn-stencil').style.display = 'inline-block';
-  document.getElementById('btn-leaderboard').style.display = 'inline-block';
-    const ct2 = document.getElementById('chat-toggle'); if (ct2) ct2.style.display = 'inline-block';
+    document.getElementById('btn-clans').style.display = 'inline-block';
+    document.getElementById('btn-stencil').style.display = 'inline-block';
+    document.getElementById('btn-leaderboard').style.display = 'inline-block';
     document.getElementById('btn-profile').style.display = 'inline-block';
     document.getElementById('btn-friends').style.display = 'inline-block';
     document.getElementById('btn-settings').style.display = 'inline-block';
     document.getElementById('btn-contests').style.display = 'inline-block';
-    document.getElementById('blik-code').textContent = 'USER' + currentUser.id;
 }
 
 // ================= AUTH & WEBSOCKETS =================
@@ -6060,20 +5874,7 @@ function leaveChatRoom() {
     ws.send(JSON.stringify({ type: 'CHAT_HISTORY', token, roomId: 'global' }));
   }
 }
-function toggleChat() {
-  chatOpen = !chatOpen;
-  const drawer = document.getElementById('chat-drawer');
-  const toggle = document.getElementById('chat-toggle');
-  if (!toggle) return;
-  drawer.classList.toggle('open', chatOpen);
-  if (chatOpen) {
-    toggle.style.bottom = '360px';
-    toggle.style.right = '20px';
-  } else {
-    toggle.style.bottom = '14px';
-    toggle.style.right = '14px';
-  }
-}
+
 function appendChatMessage(m) {
   // Dedup: skip if we already rendered this message (client-generated msgId)
   if (m.msgId && seenChatIds.has(m.msgId)) return;
