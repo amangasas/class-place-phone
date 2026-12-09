@@ -972,13 +972,15 @@
   <!-- Mobile move controls (D-pad for panning on touch devices) - phone only -->
   <div id="mobile-dpad" class="panel phone-only">
     <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+      <div style="display:flex;gap:30px;">
+        <button class="dpad-btn" onclick="zoomCamera(1)">⊕</button>
+        <button class="dpad-btn" onclick="zoomCamera(-1)">⊖</button>
+      </div>
       <button class="dpad-btn" onclick="panCamera(0, -1)">▲</button>
-      <button class="dpad-btn" onclick="zoomCamera(1)">⊕</button>
-      <div style="display:flex;gap:2px;">
+      <div style="display:flex;gap:30px;">
         <button class="dpad-btn" onclick="panCamera(-1, 0)">◀</button>
         <button class="dpad-btn" onclick="panCamera(1, 0)">▶</button>
       </div>
-      <button class="dpad-btn" onclick="zoomCamera(-1)">⊖</button>
       <button class="dpad-btn" onclick="panCamera(0, 1)">▼</button>
     </div>
   </div>
